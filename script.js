@@ -20,7 +20,7 @@
     { id: "store",    name: "Store",    desc: "Apps & add-ons",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>' },
     { id: "settings", name: "Settings", desc: "Picture, sound & input",
-      icon: '<img src="settings.png" alt="Settings">' },
+      icon: '<img src="settings-light.png" alt="Settings">' },
   ];
 
   /* ---------- DOM refs ---------- */

@@ -249,7 +249,7 @@ body {
 .weather-loc { font-size: 12px; color: var(--muted); letter-spacing: 0.03em; }
 
 /* ---------- Boot animation ---------- */
-.ui { opacity: 0; transition: opacity 0.6s ease; }
+.ui { opacity: 0; transition: opacity 0.4s ease; }
 body.ui-in .ui { opacity: 1; }
 
 .boot {

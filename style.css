@@ -255,19 +255,19 @@ body.ui-in .ui { opacity: 1; }
 .boot {
   position: fixed; inset: 0; z-index: 100;
   display: grid; place-items: center;
-  background: linear-gradient(180deg, #16233f 0%, #3a2a55 50%, #8a3f4e 100%);
+  background: #000;
   transition: opacity 0.9s ease;
 }
 .boot.done { opacity: 0; pointer-events: none; }
 .boot-text {
   font-size: clamp(48px, 8vw, 120px); font-weight: 800; letter-spacing: 0.02em;
   display: flex; align-items: baseline;
-  text-shadow: 0 0 40px rgba(255, 209, 102, 0.35);
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.25);
 }
-.boot-prefix { color: #ffd166; }
+.boot-prefix { color: #fff; }
 .boot-suffix {
   display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap;
   opacity: 0; color: #fff;
   transition: max-width 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
 }
-.boot.expand .boot-suffix { max-width: 6em; opacity: 1; }
+.boot.expand .boot-suffix { max-width: 8em; opacity: 1; }

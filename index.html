@@ -8,14 +8,13 @@
 </head>
 <body>
 
-<!-- Space background -->
-<div class="space" aria-hidden="true">
-  <div class="nebula nebula-1"></div>
-  <div class="nebula nebula-2"></div>
-  <div class="stars" id="stars"></div>
+<!-- Nature / gradient background -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-glow"></div>
+  <div class="bg-hills"></div>
 </div>
 
-<!-- Sun / hub at the left edge -->
+<!-- Hub sun at the left edge -->
 <div class="sun" id="sun" aria-hidden="true">
   <div class="sun-core"></div>
   <div class="sun-glow"></div>
@@ -38,19 +37,24 @@
   </div>
 </header>
 
-<!-- Orbit of app icons -->
+<!-- Stage -->
 <main class="stage">
   <div class="orbit" id="orbit" role="list" aria-label="Apps"></div>
 
-  <!-- Active app label -->
-  <div class="active-label" id="active-label" aria-live="polite">
-    <h2 class="active-name" id="active-name">Home</h2>
-    <p class="active-desc" id="active-desc">Your home base</p>
-  </div>
+  <!-- Right-half info panel -->
+  <aside class="info-panel" id="info-panel" aria-live="polite">
+    <div class="info-icon" id="info-icon"></div>
+    <h1 class="info-name" id="info-name">Home</h1>
+    <p class="info-desc" id="info-desc">Your home base</p>
+    <div class="info-hint">
+      <span class="hint-key">Enter</span><span class="hint-key">Space</span>
+      <span class="info-hint-text">to open</span>
+    </div>
+  </aside>
 
   <!-- Hint -->
   <div class="hint">
-    <span class="hint-key">↑</span><span class="hint-key">↓</span> scroll · <span class="hint-key">Enter</span> select
+    <span class="hint-key">←</span><span class="hint-key">→</span> scroll · <span class="hint-key">Enter</span> select
   </div>
 </main>
 

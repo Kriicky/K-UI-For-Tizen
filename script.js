@@ -1,4 +1,4 @@
-/* UNKS8000 · Orbit — planetary TV UI */
+/* UNKS8000 · Orbit — planetary TV UI (gradient / nature theme) */
 
 (() => {
   "use strict";
@@ -33,11 +33,11 @@
 
   /* ---------- DOM refs ---------- */
   const orbit = document.getElementById("orbit");
-  const stars = document.getElementById("stars");
   const sun = document.getElementById("sun");
   const ring = document.getElementById("orbit-ring");
-  const activeName = document.getElementById("active-name");
-  const activeDesc = document.getElementById("active-desc");
+  const infoIcon = document.getElementById("info-icon");
+  const infoName = document.getElementById("info-name");
+  const infoDesc = document.getElementById("info-desc");
   const toast = document.getElementById("toast");
   const clock = document.getElementById("clock");
 
@@ -58,24 +58,6 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
   };
 
-  /* ---------- Stars ---------- */
-  const makeStars = () => {
-    stars.innerHTML = "";
-    const count = Math.round((window.innerWidth * window.innerHeight) / 14000);
-    for (let i = 0; i < count; i++) {
-      const s = document.createElement("div");
-      s.className = "star";
-      const size = Math.random() * 2 + 0.6;
-      s.style.width = s.style.height = size + "px";
-      s.style.left = Math.random() * 100 + "%";
-      s.style.top = Math.random() * 100 + "%";
-      s.style.setProperty("--o", (Math.random() * 0.7 + 0.3).toFixed(2));
-      s.style.setProperty("--dur", (Math.random() * 4 + 2).toFixed(1) + "s");
-      s.style.animationDelay = (Math.random() * 4).toFixed(1) + "s";
-      stars.appendChild(s);
-    }
-  };
-
   /* ---------- Build icons ---------- */
   const icons = APPS.map((app, i) => {
     const btn = document.createElement("button");
@@ -92,22 +74,23 @@
   });
 
   /* ---------- Geometry ---------- */
-  const STEP = 6.5 * (Math.PI / 180); // radians between icons
+  const STEP = 4.5 * (Math.PI / 180);   // radians between icons
+  const YSCALE = 0.32;                // flatten the arc vertically
   let W = 0, H = 0, cx = 0, cy = 0, R = 0;
 
   const measure = () => {
     W = window.innerWidth;
     H = window.innerHeight;
-    cx = -0.12 * W;
+    cx = -0.55 * W;
     cy = 0.5 * H;
-    R = 0.75 * W;
+    R = 0.85 * W;
 
-    // sun + ring
     sun.style.left = cx + "px";
     sun.style.top = cy + "px";
     ring.style.left = (cx - R) + "px";
-    ring.style.top = (cy - R) + "px";
-    ring.style.width = ring.style.height = (2 * R) + "px";
+    ring.style.top = (cy - R * YSCALE) + "px";
+    ring.style.width = (2 * R) + "px";
+    ring.style.height = (2 * R * YSCALE) + "px";
 
     render();
   };
@@ -116,26 +99,25 @@
   let active = 0;
   let lock = false;
 
-  const angleOf = (i) => i * STEP - active * STEP; // current angle of icon i
+  const angleOf = (i) => i * STEP - active * STEP;
 
   const render = () => {
     icons.forEach((btn, i) => {
       const theta = angleOf(i);
       const x = cx + R * Math.cos(theta);
-      const y = cy + R * Math.sin(theta);
+      const y = cy + R * Math.sin(theta) * YSCALE;
       const abs = Math.abs(theta);
-      const scale = 1 - Math.min(0.5, (abs / (50 * Math.PI / 180)) * 0.5);
-      const opacity = 1 - Math.min(0.65, (abs / (45 * Math.PI / 180)) * 0.65);
+      const scale = 1.15 - Math.min(0.6, (abs / (30 * Math.PI / 180)) * 0.6);
+      const opacity = 1 - Math.min(0.62, (abs / (30 * Math.PI / 180)) * 0.62);
       btn.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
       btn.style.opacity = opacity;
-      btn.style.zIndex = i === active ? 10 : 1;
+      btn.style.zIndex = i === active ? 10 : Math.max(1, 9 - Math.round(abs / STEP));
       btn.classList.toggle("is-active", i === active);
     });
     const app = APPS[active];
-    activeName.textContent = app.name;
-    activeDesc.textContent = app.desc;
-    const ax = cx + R * Math.cos(angleOf(active));
-    document.getElementById("active-label").style.left = ax + "px";
+    infoName.textContent = app.name;
+    infoDesc.textContent = app.desc;
+    infoIcon.innerHTML = app.svg;
   };
 
   const setActive = (i, select = false) => {
@@ -143,7 +125,6 @@
     active = ((i % n) + n) % n;
     render();
     if (select) {
-      // keep focus on the active icon for keyboard users
       icons[active].focus({ preventScroll: true });
     }
   };
@@ -171,9 +152,8 @@
     }
   });
 
-  window.addEventListener("resize", () => { makeStars(); measure(); });
+  window.addEventListener("resize", measure);
 
   /* ---------- Init ---------- */
-  makeStars();
   measure();
 })();

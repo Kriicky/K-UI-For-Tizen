@@ -254,13 +254,14 @@ body.ui-in .ui { opacity: 1; }
 
 .boot {
   position: fixed; inset: 0; z-index: 100;
-  display: grid; place-items: center;
   background: #000;
   transition: opacity 0.4s ease;
+  padding: 32px 40px;
+  display: flex; justify-content: flex-end; align-items: flex-start;
 }
 .boot.done { opacity: 0; pointer-events: none; }
 .boot-text {
-  font-size: clamp(48px, 8vw, 120px); font-weight: 800; letter-spacing: 0.02em;
+  font-size: clamp(28px, 3.4vw, 52px); font-weight: 800; letter-spacing: 0.02em;
   display: flex; align-items: baseline;
   text-shadow: 0 0 40px rgba(255, 255, 255, 0.25);
 }

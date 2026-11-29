@@ -73,9 +73,9 @@
   const measure = () => {
     W = window.innerWidth;
     H = window.innerHeight;
-    cx = -0.78 * W;
+    cx = -0.6 * W;
     cy = 0.5 * H;
-    R = 1.1 * W;
+    R = 1.0 * W;
 
     sun.style.left = cx + "px";
     sun.style.top = cy + "px";

@@ -219,8 +219,7 @@
     boot.classList.add("done");
     document.body.classList.add("ui-in");
   }, 600);
-  setTimeout(() => boot.remove(), 1100);
-
+  
   /* ---------- Init ---------- */
   measure();
 })();

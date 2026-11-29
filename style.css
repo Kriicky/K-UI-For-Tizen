@@ -135,8 +135,8 @@ body {
 .app-icon {
   position: absolute;
   top: 0; left: 0;
-  width: 150px; height: 104px;
-  margin: -52px 0 0 -75px;
+  width: 188px; height: 132px;
+  margin: -66px 0 0 -94px;
   border-radius: 18px;
   display: grid; place-items: center;
   background: rgba(24, 18, 38, 0.62);
@@ -149,22 +149,25 @@ body {
               color 0.5s var(--ease), box-shadow 0.5s var(--ease);
   will-change: transform;
 }
-.app-icon svg { width: 46px; height: 46px; }
+.app-icon svg { width: 58px; height: 58px; }
+.app-icon img { width: 78%; height: 78%; object-fit: contain; }
 .app-icon.is-active {
   background: linear-gradient(160deg, rgba(255, 209, 102, 0.28), rgba(255, 158, 94, 0.2));
   border-color: rgba(255, 209, 102, 0.65);
   color: #fff;
   box-shadow: 0 0 0 1px rgba(255, 209, 102, 0.4), 0 0 40px rgba(255, 209, 102, 0.4), 0 0 90px rgba(255, 158, 94, 0.3);
 }
-.app-icon.is-active svg { width: 56px; height: 56px; }
+.app-icon.is-active svg { width: 70px; height: 70px; }
+.app-icon.is-active img { width: 88%; height: 88%; }
 .app-icon:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
 /* ---------- Right-half info panel ---------- */
 .info-panel {
   position: absolute;
   left: 54%; right: 5vw;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 17vh; bottom: 24vh;
+  transform: none;
+  justify-content: center;
   z-index: 3;
   display: flex; flex-direction: column; align-items: flex-start;
   gap: 18px;
@@ -180,6 +183,7 @@ body {
   box-shadow: 0 0 40px rgba(255, 209, 102, 0.35);
 }
 .info-icon svg { width: 58px; height: 58px; }
+.info-icon img { width: 72%; height: 72%; object-fit: contain; }
 .info-name {
   font-size: clamp(56px, 6.8vw, 104px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02;
   background: linear-gradient(100deg, #fff 0%, var(--accent) 55%, var(--accent-2) 100%);

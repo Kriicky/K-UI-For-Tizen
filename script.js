@@ -6,21 +6,21 @@
   /* ---------- App data ---------- */
   const APPS = [
     { id: "home",     name: "Home",     desc: "Your home base",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>' },
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>' },
     { id: "apps",     name: "Apps",     desc: "All installed apps",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>' },
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>' },
     { id: "jellyfin", name: "Jellyfin", desc: "Your media library",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-1"/><path d="M9 20h6"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>' },
+      icon: '<img src="moonfin.png" alt="Jellyfin">' },
     { id: "inputs",   name: "Inputs",   desc: "Sources & devices",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11h4l2 2v2l-2 2h-4"/><circle cx="7" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>' },
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11h4l2 2v2l-2 2h-4"/><circle cx="7" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>' },
     { id: "youtube",  name: "YouTube",  desc: "Watch & subscribe",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>' },
+      icon: '<img src="youtube.png" alt="YouTube">' },
     { id: "browser",  name: "Browser",  desc: "Web on the big screen",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z"/></svg>' },
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z"/></svg>' },
     { id: "store",    name: "Store",    desc: "Apps & add-ons",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>' },
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>' },
     { id: "settings", name: "Settings", desc: "Picture, sound & input",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.2 2.2M16.8 16.8L19 19M19 5l-2.2 2.2M7.2 16.8L5 19"/></svg>' },
+      icon: '<img src="settings.png" alt="Settings">' },
   ];
 
   /* ---------- DOM refs ---------- */
@@ -56,7 +56,7 @@
     btn.className = "app-icon";
     btn.setAttribute("role", "listitem");
     btn.setAttribute("aria-label", app.name);
-    btn.innerHTML = app.svg;
+    btn.innerHTML = app.icon;
     btn.addEventListener("click", () => {
       setActive(i, true);
       showToast(`Opening ${app.name}`);
@@ -66,7 +66,7 @@
   });
 
   /* ---------- Geometry ---------- */
-  const STEP = 8 * (Math.PI / 180);   // radians between icons
+  const STEP = 10 * (Math.PI / 180);   // radians between icons
   const YSCALE = 0.3;                // flatten the arc vertically
   let W = 0, H = 0, cx = 0, cy = 0, R = 0;
 
@@ -91,7 +91,13 @@
   let active = 0;
   let lock = false;
 
-  const angleOf = (i) => i * STEP - active * STEP;
+  const angleOf = (i) => {
+    const n = APPS.length;
+    let d = (i - active) % n;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    return d * STEP;
+  };
 
   const render = () => {
     icons.forEach((btn, i) => {
@@ -109,7 +115,7 @@
     const app = APPS[active];
     infoName.textContent = app.name;
     infoDesc.textContent = app.desc;
-    infoIcon.innerHTML = app.svg;
+    infoIcon.innerHTML = app.icon;
   };
 
   const setActive = (i, select = false) => {

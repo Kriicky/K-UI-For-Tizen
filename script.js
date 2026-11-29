@@ -214,12 +214,12 @@
 
   /* ---------- Boot animation ---------- */
   const boot = document.getElementById("boot");
-  setTimeout(() => boot.classList.add("expand"), 600);
+  setTimeout(() => boot.classList.add("expand"), 300);
   setTimeout(() => {
     boot.classList.add("done");
     document.body.classList.add("ui-in");
-  }, 2500);
-  setTimeout(() => boot.remove(), 3600);
+  }, 1600);
+  setTimeout(() => boot.remove(), 2400);
 
   /* ---------- Init ---------- */
   measure();

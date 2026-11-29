@@ -265,9 +265,10 @@ body.ui-in .ui { opacity: 1; }
   text-shadow: 0 0 40px rgba(255, 255, 255, 0.25);
 }
 .boot-prefix { color: #fff; }
-.boot-suffix {
+.boot-mid {
   display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap;
   opacity: 0; color: #fff;
-  transition: max-width 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+  transition: max-width 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
 }
-.boot.expand .boot-suffix { max-width: 8em; opacity: 1; }
+.boot.expand .boot-mid { max-width: 5em; opacity: 1; }
+.boot-suffix { color: #fff; }

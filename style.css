@@ -135,8 +135,8 @@ body {
 .app-icon {
   position: absolute;
   top: 0; left: 0;
-  width: 188px; height: 132px;
-  margin: -66px 0 0 -94px;
+  width: 216px; height: 152px;
+  margin: -76px 0 0 -108px;
   border-radius: 18px;
   display: grid; place-items: center;
   background: rgba(24, 18, 38, 0.62);
@@ -164,12 +164,12 @@ body {
 /* ---------- Right-half info panel ---------- */
 .info-panel {
   position: absolute;
-  left: 54%; right: 5vw;
+  left: 56%; right: 5vw;
   top: 17vh; bottom: 24vh;
   transform: none;
   justify-content: center;
   z-index: 3;
-  display: flex; flex-direction: column; align-items: flex-start;
+  display: flex; flex-direction: column; align-items: flex-end; text-align: right;
   gap: 18px;
   pointer-events: none;
   animation: fadeUp 0.8s var(--ease) both;
@@ -192,7 +192,7 @@ body {
 .info-desc {
   font-size: clamp(18px, 1.9vw, 27px); color: var(--muted); letter-spacing: 0.02em; max-width: 34ch;
 }
-.info-hint { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.info-hint { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-direction: row-reverse; }
 .info-hint-text { font-size: 14px; color: var(--muted); letter-spacing: 0.04em; margin-left: 4px; }
 
 /* ---------- Hint ---------- */

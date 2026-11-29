@@ -66,7 +66,7 @@
   });
 
   /* ---------- Geometry ---------- */
-  const STEP = 10 * (Math.PI / 180);   // radians between icons
+  const STEP = 16 * (Math.PI / 180);   // radians between icons
   const YSCALE = 0.3;                // flatten the arc vertically
   let W = 0, H = 0, cx = 0, cy = 0, R = 0;
 

@@ -17,16 +17,8 @@
       svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg>' },
     { id: "browser",  name: "Browser",  desc: "Web on the big screen",
       svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z"/></svg>' },
-    { id: "media",    name: "Media",    desc: "Movies & shows",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 5v4M17 5v4"/><path d="M10.5 12.5l4 2.5-4 2.5z" fill="currentColor" stroke="none"/></svg>' },
-    { id: "music",    name: "Music",    desc: "Your soundtrack",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>' },
-    { id: "photos",   name: "Photos",   desc: "Memories & albums",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>' },
     { id: "store",    name: "Store",    desc: "Apps & add-ons",
       svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>' },
-    { id: "weather",  name: "Weather",  desc: "Forecast & radar",
-      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg>' },
     { id: "settings", name: "Settings", desc: "Picture, sound & input",
       svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.2 2.2M16.8 16.8L19 19M19 5l-2.2 2.2M7.2 16.8L5 19"/></svg>' },
   ];
@@ -74,16 +66,16 @@
   });
 
   /* ---------- Geometry ---------- */
-  const STEP = 4.5 * (Math.PI / 180);   // radians between icons
-  const YSCALE = 0.32;                // flatten the arc vertically
+  const STEP = 8 * (Math.PI / 180);   // radians between icons
+  const YSCALE = 0.3;                // flatten the arc vertically
   let W = 0, H = 0, cx = 0, cy = 0, R = 0;
 
   const measure = () => {
     W = window.innerWidth;
     H = window.innerHeight;
-    cx = -0.55 * W;
+    cx = -0.78 * W;
     cy = 0.5 * H;
-    R = 0.85 * W;
+    R = 1.1 * W;
 
     sun.style.left = cx + "px";
     sun.style.top = cy + "px";
@@ -153,6 +145,65 @@
   });
 
   window.addEventListener("resize", measure);
+
+
+  /* ---------- Weather widget (location-based) ---------- */
+  const weatherIcon = document.getElementById("weather-icon");
+  const weatherTemp = document.getElementById("weather-temp");
+  const weatherCond = document.getElementById("weather-cond");
+  const weatherLoc = document.getElementById("weather-loc");
+
+  const WMO = {
+    0: ["☀️", "Clear"], 1: ["🌤️", "Mainly clear"], 2: ["⛅", "Partly cloudy"], 3: ["☁️", "Overcast"],
+    45: ["🌫️", "Fog"], 48: ["🌫️", "Fog"],
+    51: ["🌦️", "Drizzle"], 53: ["🌦️", "Drizzle"], 55: ["🌧️", "Drizzle"],
+    56: ["🌧️", "Freezing drizzle"], 57: ["🌧️", "Freezing drizzle"],
+    61: ["🌧️", "Rain"], 63: ["🌧️", "Rain"], 65: ["🌧️", "Rain"],
+    66: ["🌧️", "Freezing rain"], 67: ["🌧️", "Freezing rain"],
+    71: ["❄️", "Snow"], 73: ["❄️", "Snow"], 75: ["❄️", "Snow"], 77: ["❄️", "Snow"],
+    80: ["🌦️", "Rain showers"], 81: ["🌦️", "Rain showers"], 82: ["🌧️", "Rain showers"],
+    85: ["❄️", "Snow showers"], 86: ["❄️", "Snow showers"],
+    95: ["⛈️", "Thunderstorm"], 96: ["⛈️", "Thunderstorm"], 99: ["⛈️", "Thunderstorm"],
+  };
+
+  const setWeatherError = (msg) => {
+    weatherIcon.textContent = "🌡️";
+    weatherTemp.textContent = "--°";
+    weatherCond.textContent = msg;
+    weatherLoc.textContent = "Location unavailable";
+  };
+
+  const loadWeather = (lat, lon) => {
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`)
+      .then((r) => r.json())
+      .then((d) => {
+        const cur = d && d.current;
+        if (!cur) throw new Error("no current");
+        const [icon, label] = WMO[cur.weather_code] || ["🌡️", "Unknown"];
+        weatherIcon.textContent = icon;
+        weatherTemp.textContent = Math.round(cur.temperature_2m) + "°";
+        weatherCond.textContent = label;
+      })
+      .catch(() => setWeatherError("Weather unavailable"));
+
+    fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`)
+      .then((r) => r.json())
+      .then((g) => {
+        const parts = [g.locality || g.city, g.principalSubdivision || g.state].filter(Boolean);
+        weatherLoc.textContent = parts.length ? parts.join(", ") : `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
+      })
+      .catch(() => { weatherLoc.textContent = `${lat.toFixed(2)}, ${lon.toFixed(2)}`; });
+  };
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => loadWeather(pos.coords.latitude, pos.coords.longitude),
+      () => setWeatherError("Weather unavailable"),
+      { timeout: 10000, maximumAge: 600000 }
+    );
+  } else {
+    setWeatherError("Weather unavailable");
+  }
 
   /* ---------- Init ---------- */
   measure();

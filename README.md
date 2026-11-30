@@ -293,6 +293,23 @@ docs/media/           screenshots, preview GIF and demo video
   editing: no arrow functions, `let`/`const`, template strings, `fetch`, CSS
   variables or grid.
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md). The most important rule is to keep the
+code plain ES5 for the TV's old engine. Security problems go through
+[SECURITY.md](SECURITY.md), and everyone is expected to follow the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+K-UI is licensed under the [GNU General Public License v3.0](LICENSE).
+
+Third-party assets keep their own licences:
+- The Kenney sounds in `sfx/` are CC0.
+- Samsung's sounds aren't included (see [Sounds](#sounds)).
+- The Moonfin and YouTube logos belong to their owners.
+
 ## Credits
 
 - Fallback sounds: [Kenney](https://kenney.nl/assets/interface-sounds),

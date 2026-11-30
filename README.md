@@ -81,6 +81,50 @@ everything.
 
 ## Install on the TV
 
+There are two ways. **Apps2Samsung** is by far the easiest: it signs and
+installs for you, with no Tizen Studio needed. The **manual** route uses the
+Tizen CLI and is the fallback.
+
+### Option A: Apps2Samsung (easiest)
+
+[Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung) is a free app
+that side-loads `.wgt` files onto Samsung TVs. It runs on Windows, macOS,
+Linux and Android.
+
+1. **Download Apps2Samsung** from its
+   [releases page](https://github.com/Apps2Samsung/Apps2Samsung/releases)
+   for your computer or phone.
+2. **Turn on Developer Mode on the TV.**
+   - Open **Apps**, then press **1 2 3 4 5** on the remote.
+   - Switch **Developer mode** to **On**.
+   - Set **Host PC IP** to the IP address of the computer or phone running
+     Apps2Samsung.
+   - Restart the TV: hold the power button until the logo appears.
+3. **Open Apps2Samsung and pick your TV.** If it isn't listed, enter the TV's
+   IP address manually. The TV and the computer or phone need to be on the
+   same network.
+4. **Choose the package.** In the **Release** list, scroll down to **Custom
+   WGT File** and select `K-UI-1.0.0-unsigned.wgt` from the GitHub release.
+   If you're building it yourself, use `dist/K-UI-unsigned.wgt` (made by
+   `./build.sh`).
+5. **Click Install** and wait for the success message. K-UI appears in
+   **Apps**. Hold OK on it to pin it to the Smart Hub bar.
+
+**Signing:**
+- Apps2Samsung signs the package for you.
+- The first install asks you to sign in to a Samsung account once, to
+  create a certificate. That certificate is reused after that.
+- K-UI only uses public permissions, so it doesn't need the *Partner*
+  options some other apps ask for.
+- If the install fails on an older TV, try Apps2Samsung's Tizen (SDK)
+  certificate option, or use Option B.
+
+> Apps2Samsung's own docs don't list 2016 / Tizen 2.4 TVs. They say only
+> pre-2015 (Orsay) TVs aren't supported. If it doesn't work on your set, use
+> Option B, which is the route verified on Tizen 2.4.
+
+### Option B: manual, with the Tizen CLI
+
 Tizen 2.4 (2016) TVs differ from newer models in ways that break the usual
 instructions. These steps follow the
 [free-my-tv](https://github.com/simbasjungles/free-my-tv) project's notes for
@@ -216,6 +260,9 @@ Special tiles use `action` instead of `ids`:
   The TV can't detect its own location.
 - **Install fails with `failed[118]`.** Uninstall any earlier copy, then try
   again. **`failed[116]`** means the TV is low on storage.
+- **Apps2Samsung can't find the TV.** Check that Developer Mode is on, that
+  **Host PC IP** is the device running Apps2Samsung, and that you restarted
+  the TV afterwards. Or enter the TV's IP manually.
 - **Something looks slow or wrong.** Press the **red button**. It shows
   screen size, scale, lite mode, frame rate, theme, sound status and recent
   launch attempts.
@@ -254,6 +301,7 @@ docs/media/           screenshots, preview GIF and demo video
   reverse geocoding by [BigDataCloud](https://www.bigdatacloud.com/).
 - Tizen 2.4 install notes and launch/input techniques:
   [free-my-tv](https://github.com/simbasjungles/free-my-tv).
+- Easy installing: [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung).
 - `file://` icon paths and the app-control launch fallback:
   [no-cover/appmanager](https://github.com/no-cover/appmanager).
 - Moonfin and YouTube logos belong to their respective owners.

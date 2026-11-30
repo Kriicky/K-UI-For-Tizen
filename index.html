@@ -2,79 +2,151 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNKS8000 · Orbit</title>
+<meta name="viewport" content="width=1920, initial-scale=1.0">
+<meta name="theme-color" content="#16233f">
+<title>K-UI</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Boot overlay -->
-<div class="boot" id="boot" aria-hidden="true">
-  <div class="boot-text"><span class="boot-prefix">K</span><span class="boot-mid">-Root</span><span class="boot-suffix">://</span></div>
-</div>
+<!-- Everything is laid out on a fixed 1920x1080 stage (the TV's web
+     resolution). In a desktop browser the stage is scaled to fit. -->
+<div class="screen" id="screen">
 
-<div class="ui" id="ui">
+  <div class="ui" id="ui">
 
-<!-- Nature / gradient background -->
-<div class="bg" aria-hidden="true">
-  <div class="bg-glow"></div>
-  <div class="bg-hills"></div>
-</div>
-
-<!-- Hub sun at the left edge -->
-<div class="sun" id="sun" aria-hidden="true">
-  <div class="sun-core"></div>
-  <div class="sun-glow"></div>
-</div>
-
-<!-- Orbit ring -->
-<div class="orbit-ring" id="orbit-ring" aria-hidden="true"></div>
-
-<!-- Top bar -->
-<header class="topbar">
-  <div class="topbar-right">
-    <div class="brand-text" id="brand-text">K-Root://</div>
-    <div class="clock" id="clock">00:00</div>
-  </div>
-</header>
-
-<!-- Stage -->
-<main class="stage">
-  <div class="orbit" id="orbit" role="list" aria-label="Apps"></div>
-
-  <!-- Right-half info panel -->
-  <aside class="info-panel" id="info-panel" aria-live="polite">
-    <div class="info-icon" id="info-icon"></div>
-    <h1 class="info-name" id="info-name">Home</h1>
-    <p class="info-desc" id="info-desc">Your home base</p>
-    <div class="info-hint">
-      <span class="hint-key">Enter</span><span class="hint-key">Space</span>
-      <span class="info-hint-text">to open</span>
+    <!-- Sky: one static compositing layer, painted once per theme change -->
+    <div class="bg" id="bg" aria-hidden="true">
+      <div class="bg-wall" id="bg-wall"></div>
+      <div class="bg-dim" id="bg-dim"></div>
+      <canvas class="stars" id="stars" width="1920" height="650"></canvas>
+      <div class="bg-glow" id="bg-glow"></div>
+      <div class="bg-tint" id="bg-tint"></div>
+      <div class="bg-hills"></div>
+      <!-- Orbit ring: a screen-sized SVG (a 4000px+ CSS ellipse exceeds old
+           TV GPUs' max texture size). -->
+      <svg class="orbit-ring" id="orbit-ring" width="1920" height="1080">
+        <ellipse id="orbit-ellipse" fill="none" stroke="rgba(255,209,102,0.22)" stroke-width="1.5"/>
+      </svg>
     </div>
-  </aside>
 
-  <!-- Hint -->
-  <div class="hint">
-    <span class="hint-key">←</span><span class="hint-key">→</span> scroll · <span class="hint-key">Enter</span> select
+    <!-- Seasonal snow (easter egg; December, or ?snow=1) -->
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="brand-text">K-UI://</div>
+      <div class="clock" id="clock">
+        <span class="clock-time" id="clock-time">00:00</span>
+        <span class="clock-date" id="clock-date"></span>
+      </div>
+    </div>
+
+    <!-- Orbit -->
+    <div class="orbit" id="orbit" role="list" aria-label="Home"></div>
+
+    <!-- Info panel -->
+    <div class="info-panel" id="info-panel" aria-live="polite">
+      <div class="info-icon" id="info-icon"></div>
+      <h1 class="info-name" id="info-name"></h1>
+      <p class="info-desc" id="info-desc"></p>
+      <div class="info-dots" id="info-dots" aria-hidden="true"></div>
+    </div>
+
+    <!-- Weather -->
+    <div class="weather" id="weather">
+      <div class="weather-icon" id="weather-icon"></div>
+      <div class="weather-body">
+        <div class="weather-temp" id="weather-temp"></div>
+        <div class="weather-cond" id="weather-cond"></div>
+        <div class="weather-loc" id="weather-loc"></div>
+      </div>
+    </div>
   </div>
-</main>
 
-
-<!-- Weather widget -->
-<div class="weather" id="weather" aria-live="polite">
-  <div class="weather-icon" id="weather-icon">⛅</div>
-  <div class="weather-body">
-    <div class="weather-temp" id="weather-temp">--°</div>
-    <div class="weather-cond" id="weather-cond">Loading…</div>
-    <div class="weather-loc" id="weather-loc">Locating…</div>
+  <!-- All-apps grid (real installed apps on the TV) -->
+  <div class="drawer layer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="drawer-title">All apps</h2>
+      <span class="drawer-sub" id="drawer-sub"></span>
+      <div class="drawer-hint" id="drawer-hint"></div>
+    </div>
+    <div class="drawer-viewport">
+      <div class="drawer-grid" id="drawer-grid"></div>
+    </div>
   </div>
+
+  <!-- Input picker -->
+  <div class="sources layer" id="sources" aria-hidden="true">
+    <h2 class="sources-title">Inputs</h2>
+    <p class="sources-sub" id="sources-sub"></p>
+    <div class="sources-list" id="sources-list"></div>
+  </div>
+
+  <!-- Home-screen settings (side panel, so changes preview live) -->
+  <div class="settings layer" id="settings" aria-hidden="true">
+    <h2 class="settings-title">Customize</h2>
+    <p class="settings-sub">Hold OK on a home tile to move or remove it</p>
+    <div class="settings-list" id="settings-list"></div>
+  </div>
+
+  <!-- Weather city search (on-screen keyboard) -->
+  <div class="city layer" id="city" aria-hidden="true">
+    <h2 class="city-title">Weather city</h2>
+    <p class="city-sub">Type your city, then choose it from the results</p>
+    <div class="city-input"><span id="city-text"></span><span class="city-caret"></span></div>
+    <div class="city-keys" id="city-keys"></div>
+    <div class="city-results" id="city-results"></div>
+  </div>
+
+  <!-- Options menu (hold OK on a tile) -->
+  <div class="menu layer" id="menu" aria-hidden="true">
+    <div class="menu-card">
+      <div class="menu-title" id="menu-title"></div>
+      <div class="menu-list" id="menu-list"></div>
+    </div>
+  </div>
+
+  <!-- Shown over the video while watching an input -->
+  <div class="viewer-hint" id="viewer-hint"></div>
+
+  <!-- App launch overlay (only shown in full mode, or on errors) -->
+  <div class="launch layer" id="launch" aria-hidden="true">
+    <div class="launch-card">
+      <div class="launch-icon" id="launch-icon"></div>
+      <h2 class="launch-name" id="launch-name"></h2>
+      <div class="launch-bar" id="launch-bar"><span></span></div>
+      <p class="launch-status" id="launch-status"></p>
+    </div>
+  </div>
+
+  <!-- Ambient (idle) screen -->
+  <div class="ambient layer" id="ambient" aria-hidden="true">
+    <div class="ambient-inner" id="ambient-inner">
+      <div class="ambient-time" id="ambient-time"></div>
+      <div class="ambient-date" id="ambient-date"></div>
+      <div class="ambient-weather" id="ambient-weather"></div>
+    </div>
+    <div class="ambient-wake">Press any button</div>
+  </div>
+
+  <!-- Small message bubble -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Warp effect (easter egg) -->
+  <canvas class="warp" id="warp" width="1920" height="1080"></canvas>
+
+  <!-- Debug readout (red button, or D in a browser) -->
+  <div class="debug" id="debug"></div>
+
+  <!-- Boot -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-text"><span class="boot-prefix">K</span><span class="boot-mid" id="boot-mid">-UI</span><span class="boot-suffix">://</span></div>
+  </div>
+
 </div>
 
-<!-- Toast -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-</div>
-
+<script src="config.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

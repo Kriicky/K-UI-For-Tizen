@@ -1,0 +1,14 @@
+Sounds in this folder: "Interface Sounds" by Kenney (www.kenney.nl)
+https://kenney.nl/assets/interface-sounds
+License: Creative Commons Zero (CC0), public domain; attribution not required.
+
+They're the fallback set. If sfx/samsung/ exists (Samsung's own Tizen UI
+sounds, git-ignored, prepared with tools/prepare-samsung-sfx.py), those are
+used instead, sound by sound.
+
+Trimmed, softened (low-pass), faded and loudness-matched for K-UI:
+  move.wav        <- click_002         open.wav       <- drop_002
+  back.wav        <- back_002          menu.wav       <- glass_006
+  toggle-on.wav   <- select_002        toggle-off.wav <- click_003
+  typing.wav      <- click_005         error.wav      <- error_005
+  success.wav     <- confirmation_001  egg.wav        <- confirmation_004

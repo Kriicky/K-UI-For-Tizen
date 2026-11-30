@@ -1,0 +1,9 @@
+build/
+dist/
+*.wgt
+.sign/
+.buildResult/
+.project
+.tproject
+# Samsung's own UI sounds: local only, not redistributed
+sfx/samsung/

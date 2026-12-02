@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1: Lighter snow (2026-12-02)
 
 ### Changed
 - **Snow is much cheaper to draw.** It used one animated element per flake

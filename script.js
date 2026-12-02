@@ -345,6 +345,7 @@
     "spotify": "Music and podcasts on the big speakers",
     "plex": "Your Plex library, anywhere",
     "jellyfin": "Your films, shows and music",
+    "litefin": "Your Jellyfin library, light and fast",
     "twitch": "Live streams, right now",
     "apple tv": "Apple TV+ originals and more",
     "hulu": "Next-day TV and Hulu originals",
@@ -363,6 +364,24 @@
 
   var TILES = load("kui.home", null) || defaultTiles();
   if (!TILES.length) TILES = defaultTiles();
+
+  // New built-in tiles reach home screens that were saved before they
+  // existed: each default tile the TV hasn't seen yet is appended once.
+  // A tile you removed yourself stays removed. Builds before this check
+  // shipped exactly these defaults, so they count as already seen.
+  (function () {
+    var seen = load("kui.seenDefaults", null) ||
+      ["Live TV", "Apps", "Moonfin", "Inputs", "YouTube", "Browser", "Customize"];
+    var added = false;
+    defaultTiles().forEach(function (t) {
+      if (seen.indexOf(t.name) >= 0) return;
+      seen.push(t.name);
+      var onHome = TILES.some(function (h) { return h.name === t.name; });
+      if (!onHome) { TILES.push(clone(t)); added = true; }
+    });
+    save("kui.seenDefaults", seen);
+    if (added && load("kui.home", null)) save("kui.home", TILES);
+  })();
   function saveHome() { save("kui.home", TILES); }
 
   /* ================= Clock ================= */
@@ -454,13 +473,17 @@
     } catch (e) { installedReady = true; if (done) done(); }
   }
 
+  // `match` is one name pattern or a list tried in order, so a tile can
+  // prefer one app over another (e.g. Moonfin, then Litefin).
+  function matchList(t) {
+    if (!t.match) return [];
+    return (typeof t.match === "string" ? [t.match] : t.match).map(function (m) { return new RegExp(m, "i"); });
+  }
   function resolveTile(t) {
-    var i;
+    var i, k, res = matchList(t);
     if (t.ids) for (i = 0; i < t.ids.length; i++) if (installedById[t.ids[i]]) return t.ids[i];
-    if (t.match) {
-      var re = new RegExp(t.match, "i");
-      for (i = 0; i < installed.length; i++) if (re.test(installed[i].name)) return installed[i].id;
-    }
+    for (k = 0; k < res.length; k++)
+      for (i = 0; i < installed.length; i++) if (res[k].test(installed[i].name)) return installed[i].id;
     return t.ids && t.ids.length ? t.ids[0] : "";
   }
   function homeIndexOfApp(appId) {
@@ -735,10 +758,9 @@
     var add = function (id) { if (id && !seen[id]) { seen[id] = 1; out.push(id); } };
     add(resolveTile(t));
     if (t.ids) t.ids.forEach(add);
-    if (t.match) {
-      var re = new RegExp(t.match, "i");
+    matchList(t).forEach(function (re) {
       installed.forEach(function (a) { if (re.test(a.name)) add(a.id); });
-    }
+    });
     return out;
   }
 

@@ -24,7 +24,9 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new, and
   - **Apps** lists everything installed on the TV.
   - **Inputs** shows the TV's sources (TV, HDMI, ...).
   - **YouTube** opens TizenTube.
-  - **Moonfin** and **Browser** open those apps.
+  - **Moonfin** opens Moonfin, or **Litefin** (a lighter Jellyfin client for
+    old TVs) if Moonfin isn't installed.
+  - **Browser** opens the TV's browser.
   - **Customize** holds the home screen settings.
 - **Your own home screen:**
   - Add any installed app from **Apps**.
@@ -236,9 +238,14 @@ in Customize, and changes made on the TV take priority.
 | `clock24`, `idleSeconds`, `backHidesApp` | Clock format, ambient-clock delay, and whether Back hides K-UI (fast to reopen) or exits it |
 
 **Tiles.** An app tile tries the Tizen app IDs in `ids` in order. Then it
-tries any installed app whose name matches the `match` regex. If neither
-works, and the tile has an `openUrl`, it asks the TV to open that web
-address. The tile's `help` text shows if it can't open.
+tries installed apps whose name matches `match`. That's a regex, or a list
+of regexes tried in order, so a tile can prefer one app over another. The
+Moonfin tile uses `["moonfin", "litefin", "jellyfin"]`. If nothing works,
+and the tile has an `openUrl`, it asks the TV to open that web address. The
+tile's `help` text shows if it can't open.
+
+New built-in tiles added in an update appear on home screens saved by
+earlier versions, once. A tile you removed stays removed.
 
 Special tiles use `action` instead of `ids`:
 - `"tv"` returns to live TV.
@@ -310,7 +317,7 @@ K-UI is licensed under the [GNU General Public License v3.0](LICENSE).
 Third-party assets keep their own licences:
 - The Kenney sounds in `sfx/` are CC0.
 - Samsung's sounds aren't included (see [Sounds](#sounds)).
-- The Moonfin and YouTube logos belong to their owners.
+- The Moonfin, Litefin and YouTube logos belong to their owners.
 
 ## Credits
 
@@ -323,4 +330,4 @@ Third-party assets keep their own licences:
 - Easy installing: [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung).
 - `file://` icon paths and the app-control launch fallback:
   [no-cover/appmanager](https://github.com/no-cover/appmanager).
-- Moonfin and YouTube logos belong to their respective owners.
+- Moonfin, Litefin and YouTube logos belong to their respective owners.

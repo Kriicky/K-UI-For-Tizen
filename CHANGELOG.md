@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **The Moonfin tile also opens Litefin.** Order:
+  1. Moonfin, by its app ID `MoonfinApp.moonfin`, then by name.
+  2. **Litefin**, a lightweight Jellyfin client for old TVs, by name. That
+     also covers Apps2Samsung installing it under a new ID.
+  3. Any other Jellyfin app.
+  The help text on the error screen mentions both apps.
+- **A tile's `match` can be a list of name patterns, tried in order.**
+  Before, one pattern was checked against apps in alphabetical order, so
+  "Jellyfin - Legacy" would have won over Litefin.
+
+### Added
+- **New built-in tiles reach saved home screens.** A default tile the TV
+  hasn't seen yet is added once, at the end. Tiles you removed stay
+  removed.
+- Litefin logo (`img/litefin.png`) and a description, for when you pin
+  Litefin from Apps.
+
 ## 1.0.1: Lighter snow (2026-12-02)
 
 ### Changed

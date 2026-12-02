@@ -12,6 +12,7 @@
  * How a tile finds the app to launch on the TV:
  *   1. `ids`   — Tizen app IDs tried in order; the first one installed wins.
  *   2. `match` — otherwise, the first installed app whose name matches.
+ *      Can be a list of patterns, tried in order (first match wins).
  *
  * Special actions (no app launched):
  *   action: "tv"         — hide this launcher and return to live TV
@@ -31,8 +32,12 @@ var KROOT_CONFIG = {
     { name: "Apps", desc: "Every app on your TV, all in one place", color: "#7dd3fc", icon: "apps",
       action: "apps" },
 
+    // Opens Moonfin if it's installed, otherwise Litefin (a lighter Jellyfin
+    // client for old TVs), otherwise any other Jellyfin app. `match` can be a
+    // list: each name pattern is tried in order.
     { name: "Moonfin", desc: "Films, shows and music from Jellyfin", color: "#a78bfa", img: "img/moonfin.png",
-      ids: [], match: "moonfin|jellyfin" },
+      ids: ["MoonfinApp.moonfin"], match: ["moonfin", "litefin", "jellyfin"],
+      help: "Install Moonfin or Litefin (Apps2Samsung lists both under Media servers & players)." },
 
     { name: "Inputs", desc: "Jump to your console, PC or set-top box", color: "#6ee7b7", icon: "inputs",
       action: "inputs" },

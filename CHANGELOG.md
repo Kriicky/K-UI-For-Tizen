@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2: Moonfin opens Litefin (2026-12-02)
 
 ### Changed
 - **The Moonfin tile also opens Litefin.** Order:

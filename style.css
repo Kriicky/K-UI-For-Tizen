@@ -620,14 +620,27 @@ html.viewing .screen > .viewer-hint, html.viewing .screen > .debug.show { displa
 }
 .toast.show { display: block; }
 
-/* ---------- Snow (easter egg) ---------- */
-.snow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: hidden; }
-.flake {
-  position: absolute; top: -20px; border-radius: 50%; background: #fff;
-  -webkit-animation: snowfall linear infinite; animation: snowfall linear infinite;
+/* ---------- Snow ----------
+   One canvas per depth, scaled 2x and slid down by exactly one tile (1080px)
+   per loop, so it repeats seamlessly. Only `transform` animates, which the
+   GPU composites without repainting. */
+/* No overflow:hidden here: the 1920x1080 .screen already clips, and the
+   layers are 40px wider each side so the sway never shows an empty edge. */
+.snow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.snow-layer {
+  position: absolute; left: -40px; top: 0; width: 2000px; height: 2160px;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  will-change: transform;
+  -webkit-animation: snowLoop 22s linear infinite; animation: snowLoop 22s linear infinite;
 }
-@-webkit-keyframes snowfall { from { -webkit-transform: translate3d(0, 0, 0); } to { -webkit-transform: translate3d(80px, 1120px, 0); } }
-@keyframes snowfall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(80px, 1120px, 0); } }
+.snow-layer.far { -webkit-animation-duration: 40s; animation-duration: 40s; }
+@-webkit-keyframes snowLoop { from { -webkit-transform: translate3d(0, -1080px, 0); } to { -webkit-transform: translate3d(0, 0, 0); } }
+@keyframes snowLoop { from { transform: translate3d(0, -1080px, 0); } to { transform: translate3d(0, 0, 0); } }
+/* Gentle sideways sway (full mode only). */
+body:not(.lite) .snow { -webkit-animation: snowSway 9s ease-in-out infinite alternate; animation: snowSway 9s ease-in-out infinite alternate; }
+@-webkit-keyframes snowSway { from { -webkit-transform: translate3d(-18px, 0, 0); } to { -webkit-transform: translate3d(18px, 0, 0); } }
+@keyframes snowSway { from { transform: translate3d(-18px, 0, 0); } to { transform: translate3d(18px, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .snow, .snow-layer { -webkit-animation: none !important; animation: none !important; } }
 
 /* ---------- Warp (easter egg) ---------- */
 .warp { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 90; display: none; pointer-events: none; }

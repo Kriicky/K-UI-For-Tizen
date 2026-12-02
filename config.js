@@ -82,6 +82,7 @@ var KROOT_CONFIG = {
   // Default look (all changeable in Customize on the TV).
   theme: "sunset",      // sunset | ocean | forest | midnight | rose | mono
   wallpaper: "none",    // none | nebula | dunes | aurora | a name from `wallpapers`
+  snow: "auto",         // "auto" (December only) | "on" | "off". Also in Customize.
 
   // Lite mode turns off the expensive effects (stars, colour fades, glows,
   // animations) for a snappier UI on the TV. Also in Customize.

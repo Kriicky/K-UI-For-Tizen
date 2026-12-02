@@ -34,6 +34,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new, and
   - 6 themes and 3 wallpapers, with a dim level.
   - Accent colours.
   - Sun glow, orbit ring and stars on/off.
+  - Snow: Auto (December), On or Off.
   - 12-hour, 24-hour or hidden clock.
   - Weather card with city search, °C/°F.
   - Sounds and volume, ambient clock delay, lite mode.
@@ -230,6 +231,7 @@ in Customize, and changes made on the TV take priority.
 | `wallpapers` | Extra wallpapers: `{ name, src }`, where `src` is a 1920×1080 JPEG in `img/wallpapers/` or a URL |
 | `weather` | `lat`/`lon`/`name` if you'd rather not use the on-screen city search, and `units` |
 | `theme`, `wallpaper` | Default look |
+| `snow` | `"auto"` (December only), `"on"` or `"off"` |
 | `lite` | `"auto"` (on for the TV, off in a browser), `true` or `false` |
 | `clock24`, `idleSeconds`, `backHidesApp` | Clock format, ambient-clock delay, and whether Back hides K-UI (fast to reopen) or exits it |
 

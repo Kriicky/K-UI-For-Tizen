@@ -49,6 +49,7 @@
     weather: true,
     idle: CFG.idleSeconds === undefined ? 90 : CFG.idleSeconds,
     lite: "auto",
+    snow: CFG.snow || "auto",   // "auto" = December only, "on", "off"
     sounds: true,
     sfxVolume: "medium",
     units: (CFG.weather && CFG.weather.units) === "fahrenheit" ? "fahrenheit" : "celsius",
@@ -661,6 +662,7 @@
     clockEl.style.display = S.clock === "off" ? "none" : "";
     weatherEl.style.display = S.weather ? "" : "none";
     if (S.stars && !LITE) startStars(); else stopStars();
+    applySnow();
     tick();
     updateInfo(true);
   }
@@ -1135,6 +1137,7 @@
     { key: "glow", label: "Sun glow", opts: [true, false], name: onOff },
     { key: "ring", label: "Orbit ring", opts: [true, false], name: onOff },
     { key: "stars", label: "Stars", opts: [true, false], name: function (v) { return onOff(v) + (v && LITE ? " (off in Lite)" : ""); } },
+    { key: "snow", label: "Snow", opts: ["auto", "on", "off"], name: function (v) { return v === "auto" ? "Auto (December)" : v === "on" ? "On" : "Off"; } },
     { key: "clock", label: "Clock", opts: ["12", "24", "off"], name: function (v) { return v === "off" ? "Hidden" : v + "-hour"; } },
     { key: "weather", label: "Weather", opts: [true, false], name: function (v) { return v ? "Shown" : "Hidden"; } },
     { action: "city", label: "Weather city" },
@@ -1312,19 +1315,52 @@
     })();
   }
 
-  // Snow in December (or ?snow=1).
-  (function () {
-    var d = new Date();
-    if (d.getMonth() !== 11 && !/[?&]snow=1/.test(location.search)) return;
-    var box = $("snow"), html = "";
-    for (var i = 0; i < (LITE ? 16 : 40); i++) {
-      var size = (2 + Math.random() * 5).toFixed(1), dur = (9 + Math.random() * 10).toFixed(1);
-      html += '<div class="flake" style="left:' + (Math.random() * 1900).toFixed(0) + "px;width:" + size + "px;height:" + size +
-        "px;opacity:" + (0.35 + Math.random() * 0.5).toFixed(2) + ";-webkit-animation-duration:" + dur + "s;animation-duration:" + dur +
-        "s;-webkit-animation-delay:-" + (Math.random() * dur).toFixed(1) + "s;animation-delay:-" + (Math.random() * dur).toFixed(1) + 's"></div>';
-    }
-    box.innerHTML = html;
-  })();
+  /* Snow. Each depth is ONE canvas, drawn once at half resolution (soft
+     flakes, a quarter of the texture memory) and holding the flake pattern
+     twice, stacked. CSS slides that single layer down by one tile on a loop,
+     so it repeats seamlessly: no per-frame JavaScript and no per-flake
+     layers. Full mode adds a second, slower depth and a gentle sway.
+     Setting: Auto (December) / On / Off; ?snow=1 forces it on. */
+  var snowBox = $("snow"), snowBuilt = false;
+  var snowForced = /[?&]snow=1/.test(location.search);
+  function snowWanted() {
+    return snowForced || S.snow === "on" || (S.snow === "auto" && new Date().getMonth() === 11);
+  }
+  function buildSnow() {
+    var TW = 960, TH = 540;                     // tile size (half of 1920x1080)
+    var layers = LITE
+      ? [{ cls: "near", n: 60, r: [0.6, 1.9], a: [0.35, 0.85] }]
+      : [{ cls: "far", n: 80, r: [0.45, 1.0], a: [0.25, 0.55] },
+         { cls: "near", n: 34, r: [1.0, 2.1], a: [0.55, 0.9] }];
+    var rnd = function (p) { return p[0] + Math.random() * (p[1] - p[0]); };
+    layers.forEach(function (L) {
+      var cv = document.createElement("canvas");
+      cv.width = TW;
+      cv.height = TH * 2;
+      cv.className = "snow-layer " + L.cls;
+      var c = cv.getContext("2d");
+      c.fillStyle = "#fff";
+      for (var i = 0; i < L.n; i++) {
+        var x = Math.random() * TW, y = Math.random() * TH, r = rnd(L.r), a = rnd(L.a);
+        // Draw every flake at each wrapped position so the tile loops seamlessly.
+        for (var dy = -TH; dy <= TH * 2; dy += TH) {
+          for (var dx = -TW; dx <= TW; dx += TW) {
+            c.globalAlpha = a * 0.22;           // faint halo
+            c.beginPath(); c.arc(x + dx, y + dy, r * 2.2, 0, 6.2832); c.fill();
+            c.globalAlpha = a;
+            c.beginPath(); c.arc(x + dx, y + dy, r, 0, 6.2832); c.fill();
+          }
+        }
+      }
+      snowBox.appendChild(cv);
+    });
+    snowBuilt = true;
+  }
+  function applySnow() {
+    var on = snowWanted();
+    if (on && !snowBuilt) buildSnow();
+    snowBox.style.display = on ? "" : "none";
+  }
 
   /* ================= Weather city search =================
      On-screen keyboard (works with any remote), then Open-Meteo's free

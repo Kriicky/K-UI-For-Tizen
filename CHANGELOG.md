@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **Snow is much cheaper to draw.** It used one animated element per flake
+  (16 in lite mode, 40 in full). Now each depth is a single canvas, drawn
+  once at half resolution and slid down on a seamless CSS loop.
+  - Lite mode: **1** animated layer.
+  - Full mode: **2** depths and a gentle sideways sway.
+  - No per-frame JavaScript.
+  - Flakes look softer, with a faint halo.
+
+### Added
+- **Snow toggle** in Customize: *Auto (December)*, *On* or *Off*. It's also
+  `snow` in `config.js`, and `?snow=1` still forces it on.
+
 ## 1.0.0: K-UI for Tizen (2026-11-29)
 
 The browser concept became a real launcher app for Samsung Tizen TVs,
